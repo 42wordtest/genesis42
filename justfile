@@ -26,8 +26,5 @@ update:
     nix flake update
     git diff -- flake.lock
 
-extensions:
-    python3 scripts/restore.py vscode
-
 npm-tools:
     python3 scripts/restore.py npm

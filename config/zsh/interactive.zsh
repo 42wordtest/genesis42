@@ -1,8 +1,9 @@
 # Source from an interactive Zsh session. Personal overrides stay outside Git.
 [[ -o interactive ]] || return 0
 typeset -U path PATH
-path=(/opt/homebrew/bin "$HOME/.local/bin" "$HOME/.ascii/bin"
-      /opt/homebrew/opt/openjdk@21/bin /opt/homebrew/sbin $path)
+path=(/opt/homebrew/opt/postgresql@16/bin /opt/homebrew/bin "$HOME/.local/bin" "$HOME/.ascii/bin"
+      /opt/homebrew/opt/openjdk/bin /opt/homebrew/opt/ruby/bin
+      /opt/homebrew/sbin $path)
 export PATH
 
 if [[ -z ${ZSH_CACHE_DIR-} && -r "$HOME/.oh-my-zsh/oh-my-zsh.sh" ]]; then
