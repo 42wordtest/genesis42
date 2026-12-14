@@ -3,132 +3,160 @@
     {
       "Ansi 0 Color": {
         "Alpha Component": 1.0,
-        "Blue Component": 0.11764705926179886,
-        "Green Component": 0.09803921729326248,
-        "Red Component": 0.0784313753247261
+        "Blue Component": 0.25098,
+        "Color Space": "sRGB",
+        "Green Component": 0.141176,
+        "Red Component": 0.188235
       },
       "Ansi 1 Color": {
         "Alpha Component": 1.0,
-        "Blue Component": 0.16300037503242493,
-        "Green Component": 0.23660069704055786,
-        "Red Component": 0.7074432373046875
+        "Blue Component": 0.611765,
+        "Color Space": "sRGB",
+        "Green Component": 0.509804,
+        "Red Component": 1.0
       },
       "Ansi 10 Color": {
         "Alpha Component": 1.0,
-        "Blue Component": 0.5654193758964539,
-        "Green Component": 0.9042816162109375,
-        "Red Component": 0.3450070321559906
+        "Blue Component": 0.807843,
+        "Color Space": "sRGB",
+        "Green Component": 0.960784,
+        "Red Component": 0.654902
       },
       "Ansi 11 Color": {
         "Alpha Component": 1.0,
-        "Blue Component": 0.0,
-        "Green Component": 0.8833775520324707,
-        "Red Component": 0.9259033203125
+        "Blue Component": 0.654902,
+        "Color Space": "sRGB",
+        "Green Component": 0.878431,
+        "Red Component": 1.0
       },
       "Ansi 12 Color": {
         "Alpha Component": 1.0,
-        "Blue Component": 0.9485321044921875,
-        "Green Component": 0.6704471707344055,
-        "Red Component": 0.6534907817840576
+        "Blue Component": 1.0,
+        "Color Space": "sRGB",
+        "Green Component": 0.788235,
+        "Red Component": 0.72549
       },
       "Ansi 13 Color": {
         "Alpha Component": 1.0,
-        "Blue Component": 0.8821563720703125,
-        "Green Component": 0.4927266538143158,
-        "Red Component": 0.8821563720703125
+        "Blue Component": 1.0,
+        "Color Space": "sRGB",
+        "Green Component": 0.72549,
+        "Red Component": 0.905882
       },
       "Ansi 14 Color": {
         "Alpha Component": 1.0,
         "Blue Component": 1.0,
-        "Green Component": 0.9926329255104065,
-        "Red Component": 0.3759753108024597
+        "Color Space": "sRGB",
+        "Green Component": 0.960784,
+        "Red Component": 0.701961
       },
       "Ansi 15 Color": {
         "Alpha Component": 1.0,
         "Blue Component": 1.0,
+        "Color Space": "sRGB",
         "Green Component": 1.0,
-        "Red Component": 0.9999960064888
+        "Red Component": 1.0
       },
       "Ansi 2 Color": {
         "Alpha Component": 1.0,
-        "Blue Component": 0.0,
-        "Green Component": 0.7607843279838562,
-        "Red Component": 0.0
+        "Blue Component": 0.701961,
+        "Color Space": "sRGB",
+        "Green Component": 0.870588,
+        "Red Component": 0.509804
       },
       "Ansi 3 Color": {
         "Alpha Component": 1.0,
-        "Blue Component": 0.0,
-        "Green Component": 0.7695948481559753,
-        "Red Component": 0.7805864810943604
+        "Blue Component": 0.533333,
+        "Color Space": "sRGB",
+        "Green Component": 0.819608,
+        "Red Component": 1.0
       },
       "Ansi 4 Color": {
         "Alpha Component": 1.0,
-        "Blue Component": 0.7821617722511292,
-        "Green Component": 0.2647435665130615,
-        "Red Component": 0.15404300391674042
+        "Blue Component": 1.0,
+        "Color Space": "sRGB",
+        "Green Component": 0.682353,
+        "Red Component": 0.596078
       },
       "Ansi 5 Color": {
         "Alpha Component": 1.0,
-        "Blue Component": 0.7449436187744141,
-        "Green Component": 0.24931684136390686,
-        "Red Component": 0.752197265625
+        "Blue Component": 1.0,
+        "Color Space": "sRGB",
+        "Green Component": 0.603922,
+        "Red Component": 0.835294
       },
       "Ansi 6 Color": {
         "Alpha Component": 1.0,
-        "Blue Component": 0.7816620469093323,
-        "Green Component": 0.7742590308189392,
-        "Red Component": 0.0
+        "Blue Component": 0.917647,
+        "Color Space": "sRGB",
+        "Green Component": 0.866667,
+        "Red Component": 0.521569
       },
       "Ansi 7 Color": {
         "Alpha Component": 1.0,
-        "Blue Component": 0.7810482978820801,
-        "Green Component": 0.7810582518577576,
-        "Red Component": 0.7810397744178772
+        "Blue Component": 0.980392,
+        "Color Space": "sRGB",
+        "Green Component": 0.87451,
+        "Red Component": 0.917647
       },
       "Ansi 8 Color": {
         "Alpha Component": 1.0,
-        "Blue Component": 0.4078223705291748,
-        "Green Component": 0.40782788395881653,
-        "Red Component": 0.4078176021575928
+        "Blue Component": 0.709804,
+        "Color Space": "sRGB",
+        "Green Component": 0.529412,
+        "Red Component": 0.6
       },
       "Ansi 9 Color": {
         "Alpha Component": 1.0,
-        "Blue Component": 0.45833224058151245,
-        "Green Component": 0.4752407670021057,
-        "Red Component": 0.8659515380859375
+        "Blue Component": 0.768627,
+        "Color Space": "sRGB",
+        "Green Component": 0.670588,
+        "Red Component": 1.0
       },
       "Background Color": {
         "Alpha Component": 1.0,
-        "Blue Component": 0.98,
-        "Green Component": 0.98,
-        "Red Component": 0.98
+        "Blue Component": 0.160784,
+        "Color Space": "sRGB",
+        "Green Component": 0.05098,
+        "Red Component": 0.090196
       },
       "Bold Color": {
         "Alpha Component": 1.0,
-        "Blue Component": 0.062745101749897,
-        "Green Component": 0.062745101749897,
-        "Red Component": 0.062745101749897
+        "Blue Component": 1.0,
+        "Color Space": "sRGB",
+        "Green Component": 0.968627,
+        "Red Component": 1.0
       },
       "Columns": 80,
       "Cursor Color": {
         "Alpha Component": 1.0,
-        "Blue Component": 0.0,
-        "Green Component": 0.0,
-        "Red Component": 0.0
+        "Blue Component": 1.0,
+        "Color Space": "sRGB",
+        "Green Component": 0.631373,
+        "Red Component": 0.839216
       },
       "Cursor Text Color": {
         "Alpha Component": 1.0,
-        "Blue Component": 1.0,
-        "Green Component": 1.0,
-        "Red Component": 1.0
+        "Blue Component": 0.160784,
+        "Color Space": "sRGB",
+        "Green Component": 0.05098,
+        "Red Component": 0.090196
       },
       "Foreground Color": {
         "Alpha Component": 1.0,
-        "Blue Component": 0.062745101749897,
-        "Green Component": 0.062745101749897,
-        "Red Component": 0.062745101749897
+        "Blue Component": 0.980392,
+        "Color Space": "sRGB",
+        "Green Component": 0.87451,
+        "Red Component": 0.917647
       },
       "Guid": "0C1C405B-1B8F-4D11-9E77-420000000042",
+      "Link Color": {
+        "Alpha Component": 1.0,
+        "Blue Component": 1.0,
+        "Color Space": "sRGB",
+        "Green Component": 0.87451,
+        "Red Component": 0.580392
+      },
       "Name": "Genesis42",
       "Non Ascii Font": "Monaco 12",
       "Normal Font": "Monaco 12",
@@ -138,20 +166,23 @@
       "Scrollback Lines": 1000,
       "Selected Text Color": {
         "Alpha Component": 1.0,
-        "Blue Component": 0.0,
-        "Green Component": 0.0,
-        "Red Component": 0.0
+        "Blue Component": 1.0,
+        "Color Space": "sRGB",
+        "Green Component": 1.0,
+        "Red Component": 1.0
       },
       "Selection Color": {
         "Alpha Component": 1.0,
-        "Blue Component": 1.0,
-        "Green Component": 0.843137264251709,
-        "Red Component": 0.7019608020782471
+        "Blue Component": 0.486275,
+        "Color Space": "sRGB",
+        "Green Component": 0.207843,
+        "Red Component": 0.337255
       },
       "Transparency": 0.0,
       "Unlimited Scrollback": false,
       "Use Bold Font": true,
-      "Use Non-ASCII Font": false
+      "Use Non-ASCII Font": false,
+      "Use Separate Colors for Light and Dark Mode": false
     }
   ]
 }
