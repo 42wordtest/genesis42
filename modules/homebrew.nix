@@ -20,9 +20,9 @@ in {
     ];
     casks = [ "copilot-cli" "docker-desktop" "ghostty" ]
       ++ lib.optionals desktop [
-        "chatgpt" "claude" "discord" "displaylink" "goland" "google-chrome"
-        "grammarly-desktop" "gyazo" "intellij-idea" "iterm2" "obsidian"
-        "pycharm" "rectangle" "slack" "spotify"
+        "chatgpt" "claude" "discord" "displaylink" "google-chrome"
+        "gyazo" "iterm2" "obsidian"
+        "rectangle" "slack" "spotify"
       ]
       ++ lib.optionals extras [ "dotnet-sdk" "redis-stack/redis-stack/redis-stack" ];
   };

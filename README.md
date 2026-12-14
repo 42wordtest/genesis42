@@ -14,9 +14,16 @@ Brewfile and asks an existing Homebrew installation to install missing software.
 | Temporary project toolchains | [modules/shells.nix](modules/shells.nix) |
 | Workstation checks | [packages/doctor.sh](packages/doctor.sh) |
 
-The [inventory](inventory/README.md) records the original machine. Installation
-uses the Nix files above. Homebrew cleanup, automatic updates and upgrades are
-disabled. Existing copies of tools remain installed during migration.
+## Managing software
+
+Add development tools to `home.packages` in [home.nix](home.nix). Go, Python,
+Java and Node are available independently of the desktop apps. Manage native
+apps and databases in [modules/homebrew.nix](modules/homebrew.nix).
+
+After editing either file, run `just build` to check the change and `just apply`
+to install it. When you uninstall an app manually, remove its cask from the
+module so future setups skip it. Homebrew cleanup and automatic upgrades are
+disabled, so removing an entry alone leaves installed software in place.
 
 ## First setup
 
@@ -61,9 +68,8 @@ source "$HOME/.config/genesis42/login.sh"
 source "$HOME/.config/genesis42/interactive.zsh"
 ```
 
-Open a new login shell. Check `type -a git go node java` to see which
-installation wins. Choose Genesis42 in iTerm2 Profiles. The optional
-[editor preferences](config/vscode/settings.json) can be merged manually.
+Open a new login shell. Run `type -a git go python3 java node` to check which
+executables your shell uses. In iTerm2, choose the Genesis42 profile.
 
 ## Git and SSH
 
