@@ -1,100 +1,130 @@
 # Genesis42
 
-An Apple Silicon Mac setup with Homebrew packages, Zsh preferences, editor
-settings and an optional nix-darwin configuration. Start with the
-[software inventory](inventory/README.md) to see the newest versions found on the original Mac.
+One Apple Silicon Mac configuration. Nix builds the development tools and
+Home Manager links the user files. During activation, nix-darwin generates a
+Brewfile and asks an existing Homebrew installation to install missing software.
 
-## Check an existing Mac
+| Change | Edit |
+| --- | --- |
+| CLI tools, languages and dotfiles | [home.nix](home.nix) |
+| Homebrew apps, databases and taps | [modules/homebrew.nix](modules/homebrew.nix) |
+| Dock, Finder and appearance | [configuration.nix](configuration.nix) |
+| Git preferences and signing | [modules/git-ssh.nix](modules/git-ssh.nix) |
+| SSH client defaults | [config/ssh/config](config/ssh/config) |
+| Temporary project toolchains | [modules/shells.nix](modules/shells.nix) |
+| Workstation checks | [packages/doctor.sh](packages/doctor.sh) |
 
-From the repository root, run the following with Homebrew, Python 3 and Ruby available.
+The [inventory](inventory/README.md) records the original machine. Installation
+uses the Nix files above. Homebrew cleanup, automatic updates and upgrades are
+disabled. Existing copies of tools remain installed during migration.
+
+## First setup
+
+Install [Determinate Nix](https://docs.determinate.systems/determinate-nix/)
+and [Homebrew](https://brew.sh/) on Apple Silicon. Open a new terminal in this
+checkout. Review disk space and the package lists before building. A full
+workstation includes multiple large toolchains.
+
+On a new Mac set `desktop = true` in the Homebrew module to install the
+desktop apps. On the original Mac leave it off to avoid conflicts with
+manually installed apps. The separate `extras` flag controls .NET, Redis Stack
+and additional libraries. Check database compatibility and back up data
+before enabling other database software. Use the App Store for Pages and Outlook.
 
 ```sh
-brew bundle check --no-upgrade --file=Brewfile
-python3 scripts/check.py
-zsh -n config/zsh/interactive.zsh
+export GENESIS_USER="$(id -un)"
+nix flake check --impure --no-build
+nix build --impure --no-link .#darwinConfigurations.mac.system
 ```
 
-These checks leave the installed software and startup files alone. The checks
-inspect tracked files for common personal data patterns. Review changes manually
-and run Gitleaks as well before publishing.
-
-## Restore on a new Mac
-
-1. Install the [Apple command line tools](https://developer.apple.com/xcode/resources/) and [Homebrew](https://brew.sh/). Clone this repo and open its directory.
-2. Review [Brewfile](Brewfile) for everyday developer tools, databases and three casks. Install with `brew bundle install --no-upgrade --file=Brewfile`. No cleanup or service startup is requested.
-3. Review [Brewfile.apps](Brewfile.apps) for desktop apps. Skip anything installed manually, then run `brew bundle install --no-upgrade --file=Brewfile.apps`. This selects current Spotify. Use the App Store for Pages and Outlook.
-4. Pick individual items from [Brewfile.extra](Brewfile.extra) only as needed. It covers optional libraries, .NET and Redis Stack.
-5. Configure the shell and editors below. Authenticate separately on each Mac.
-
-Homebrew resolves current dependencies. Treat recorded versions as migration
-information. Keep project dependencies in each project's own lockfiles.
-
-## Shell
-
-Install [Oh My Zsh](https://ohmyz.sh/) for the apple theme and Git plugin.
-For a preview from the repo root, run `zsh -f`, then
-`source ./config/zsh/interactive.zsh`. Use `exit` to return.
-
-On a fresh setup, use the following commands to create two links. Skip this
-step if using Home Manager below. The links need the checkout to stay in place.
+The first command supplies the local account without publishing it. The build
+does not activate changes. Review the signing setup below before switching.
+Back up any existing files at the managed destinations, especially
+`~/.ssh/config` and `~/.config/git/config`. Merge existing host entries into
+`~/.ssh/config.d/local.conf` and resolve file conflicts before activation.
+Keep `~/.gitconfig` in place.
 
 ```sh
-mkdir -p ~/.config/genesis42
-ln -s "$PWD/config/zsh/login.sh" ~/.config/genesis42/login.sh
-ln -s "$PWD/config/zsh/interactive.zsh" ~/.config/genesis42/interactive.zsh
+sudo env GENESIS_USER="$(id -un)" nix run .#darwin-rebuild -- switch --impure --flake .#mac
 ```
 
-Merge these two source lines into their indicated files. Preserve private
-settings locally. Remove duplicate plugin and theme setup before sourcing.
+After the first switch, merge the following lines into the indicated startup
+files. Remove duplicate Homebrew PATH overrides, theme setup and plugin
+loading. Keep personal settings in `~/.config/genesis42/private.zsh` with
+permissions 600. The configuration deliberately leaves startup files alone.
 
 ```sh
-# ~/.zprofile (also usable in ~/.bash_profile)
+# ~/.zprofile
 source "$HOME/.config/genesis42/login.sh"
 
 # ~/.zshrc
 source "$HOME/.config/genesis42/interactive.zsh"
 ```
 
-Keep private shell settings in `~/.config/genesis42/private.zsh` outside
-the checkout. Set permissions to 600 and use a local credential manager.
+Open a new login shell. Check `type -a git go node java` to see which
+installation wins. Choose Genesis42 in iTerm2 Profiles. The optional
+[editor preferences](config/vscode/settings.json) can be merged manually.
 
-## Editors and tools
+## Git and SSH
 
-- **iTerm2** — Copy [Genesis42.json](config/iterm2/Genesis42.json) into `~/Library/Application Support/iTerm2/DynamicProfiles/` or let Home Manager link it. Choose Genesis42 in Profiles.
-- **VS Code** — Merge [settings.json](config/vscode/settings.json) into User Settings JSON.
-- **Node** — Check `which npm` before installing global tools. Preview `python3 scripts/restore.py npm --dry-run`. Remove the preview flag to install the recorded Expo ngrok, EAS and Netlify CLI versions.
-- **JetBrains** — Use the [plugin list](inventory/jetbrains.json) to select compatible plugins in each IDE.
+Git reads your local name and email from `~/.gitconfig`. On another Mac set
+them locally with `git config --global user.name` and
+`git config --global user.email` followed by the appropriate value.
+Use a verified email or your GitHub noreply address for public work.
 
-## Optional Nix setup
+Activation enables SSH signing for commits. The default key path is
+`~/.ssh/id_ed25519`. Check the matching public fingerprint with
+`ssh-keygen -lf ~/.ssh/id_ed25519.pub`. If you prefer another key, adjust
+the reference in the Git module and the local verification helper together.
+Only paths appear in Nix. Keep key contents outside the repository and store.
 
-This layer sets a 47-point Dock, Finder list view and dark appearance, installs
-Just and links the shell fragments and iTerm2 profile. Homebrew stays separate.
-The flake reads the local account name at evaluation time. It assumes a standard
-macOS home directory and [Determinate Nix](https://docs.determinate.systems/determinate-nix/).
+- Load the intended key with `ssh-add ~/.ssh/id_ed25519` if needed. A missing or inaccessible key can block commits.
+- Run `sh scripts/allow-signing-key.sh` to add your local email and public key to the local Git verification list. Run it again after rotating keys.
+- For GitHub verification, register the matching **public** key as a signing key in [GitHub settings](https://github.com/settings/keys). This is separate from SSH authentication.
+- After your next signed commit, run `git verify-commit HEAD`. Repository-specific Git settings may override global defaults.
+
+SSH reads private host definitions first. The shared defaults select the Git
+user on GitHub, disable agent forwarding by default and set keepalives.
+Test the resolved settings with `ssh -G github.com` without opening a connection.
+
+## Everyday use
+
+| Command | Effect |
+| --- | --- |
+| `just check` | Check tracked files, shell syntax, flake outputs and the Mac derivation |
+| `just build` | Check and build without switching |
+| `just apply` | Build and activate the Mac and Homebrew configuration |
+| `just doctor` | Check required commands and Git setup without printing private values |
+| `just update` | Refresh the dependency lockfile and show the changes |
+| `just upgrade` | Update Nix inputs and apply in one step |
+| `just expo-helper` | Optionally install the Expo tunnel helper under ~/.local with npm |
+
+[flake.lock](flake.lock) pins the revisions and content hashes of nixpkgs,
+nix-darwin and Home Manager. Commit the lockfile. Use `just update`, review
+the diff, then run `just build` before switching. Reverting the config and
+lockfile together lets you rebuild the earlier Nix environment. Homebrew
+releases, npm downloads, service data and app state have separate lifecycles.
+Stage new files with Git before a flake build.
+
+## Temporary development environments
+
+Run a command from this checkout or replace the dot with the checkout path
+from another project. These shells use the same lockfile as the Mac.
 
 ```sh
-export GENESIS_USER="$(id -un)"
-nix flake lock
-git add flake.lock
-nix build --impure --no-link .#darwinConfigurations.mac.system
+nix develop .#python -c python -m pytest --version
+nix develop .#go -c gopls version
+nix develop .#java -c mvn --version
+nix develop .#node -c tsc --version
 ```
 
-Review the lockfile and commit it after testing. If the build succeeds and you
-want to activate system changes, use the following first switch. Back up startup
-files first. Resolve any conflicts with existing files before proceeding.
+For an interactive session use `nix develop .#python` and type `exit` when
+finished. Python gets pytest, HTTPX and Ruff. Go gets gopls and Delve. Java
+gets Maven and the Eclipse language server. Node gets pnpm and TypeScript.
+Leaving the shell restores the parent environment. Downloads may remain cached
+and changes to project files persist. These shells do not isolate untrusted code.
 
-```sh
-sudo env GENESIS_USER="$(id -un)" nix run github:nix-darwin/nix-darwin#darwin-rebuild -- switch --impure --flake .#mac
-```
-
-Open a new terminal and use `just` to list tasks. Run `just check` for local
-checks, `just build` to build the Mac configuration or `just apply` to switch.
-Stage new files before a Nix build. Use `just update` to review Nix dependency
-changes. Homebrew installs remain separate via `just brew-install` and `just apps`.
-
-## Maintenance
-
-Add new everyday packages to Brewfile, edit tracked preferences here and
-commit working changes. Keep one version per tool in the inventory. Never commit
-a raw shell profile, credentials, private machine addresses or an entire app
-support directory. Keep personal data and database backups separately.
+The custom [genesis-doctor package](packages/genesis-doctor.nix) is also
+available through `nix run .#genesis-doctor` before activation. Missing
+prerequisites produce a nonzero status. It checks presence and settings.
+Use Git verification for cryptographic proof.
