@@ -1,13 +1,15 @@
 # Source from an interactive Zsh session. Personal overrides stay outside Git.
 [[ -o interactive ]] || return 0
 typeset -U path PATH
-path=(/opt/homebrew/opt/postgresql@16/bin /opt/homebrew/bin "$HOME/.local/bin" "$HOME/.ascii/bin"
-      /opt/homebrew/opt/openjdk/bin /opt/homebrew/opt/ruby/bin
-      /opt/homebrew/sbin $path)
+typeset _profile="/etc/profiles/per-user/$(id -un)"
+path=("$_profile/bin" "$HOME/.local/bin" "$HOME/.ascii/bin"
+      /opt/homebrew/opt/postgresql@16/bin $path /opt/homebrew/bin /opt/homebrew/sbin)
 export PATH
 
-if [[ -z ${ZSH_CACHE_DIR-} && -r "$HOME/.oh-my-zsh/oh-my-zsh.sh" ]]; then
-  export ZSH="$HOME/.oh-my-zsh"
+if [[ -z ${ZSH_CACHE_DIR-} && -r "$_profile/share/oh-my-zsh/oh-my-zsh.sh" ]]; then
+  export ZSH="$_profile/share/oh-my-zsh"
+  ZSH_CACHE_DIR="$HOME/.cache/oh-my-zsh"
+  zstyle ':omz:update' mode disabled
   ZSH_THEME=apple
   plugins=(git)
   source "$ZSH/oh-my-zsh.sh"
@@ -35,9 +37,10 @@ check_proxy() {
     --output /dev/null --write-out 'HTTP %{http_code}\n' "$GENESIS_TEST_URL"
 }
 
-if (( ! ${+functions[_zsh_autosuggest_start]} )) && [[ -r /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
-  source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+if (( ! ${+functions[_zsh_autosuggest_start]} )); then
+  source "$_profile/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
 fi
-if (( ! ${+functions[_zsh_highlight]} )) && [[ -r /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
-  source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+if (( ! ${+functions[_zsh_highlight]} )); then
+  source "$_profile/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 fi
+unset _profile

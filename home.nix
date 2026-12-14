@@ -1,8 +1,16 @@
-{ pkgs, ... }:
+{ pkgs, doctor, ... }:
 {
+  imports = [ ./modules/git-ssh.nix ];
   home.stateVersion = "26.05";
-  home.packages = [ pkgs.just ];
-  # Keep existing startup files and editor preferences intact.
+  home.packages = with pkgs; [
+    doctor just gh gnupg fswatch rsync tree neovim nmap
+    go golangci-lint kubernetes-helm kind kubectl
+    jdk27 maven nodejs_latest python3 uv poetry ruby_4_0
+    eas-cli netlify-cli zsh zsh-autosuggestions zsh-syntax-highlighting
+    oh-my-zsh
+  ];
+
+  # Leave the user's existing startup files intact.
   home.file = {
     ".config/genesis42/interactive.zsh".source = ./config/zsh/interactive.zsh;
     ".config/genesis42/login.sh".source = ./config/zsh/login.sh;

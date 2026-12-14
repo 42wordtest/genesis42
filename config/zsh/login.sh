@@ -1,6 +1,4 @@
-# Shared login environment. Source from .zprofile or .bash_profile.
-if [ -x /opt/homebrew/bin/brew ]; then
-  eval "$(/opt/homebrew/bin/brew shellenv)"
-fi
-export PATH="$HOME/.local/bin:$HOME/.ascii/bin:$PATH"
-export PATH="/opt/homebrew/opt/postgresql@16/bin:/opt/homebrew/bin:/opt/homebrew/opt/openjdk/bin:/opt/homebrew/opt/ruby/bin:$PATH"
+# Give the Home Manager profile priority over earlier Homebrew installations.
+genesis_profile="/etc/profiles/per-user/$(id -un)"
+export PATH="$genesis_profile/bin:$HOME/.local/bin:$HOME/.ascii/bin:/opt/homebrew/opt/postgresql@16/bin:$PATH:/opt/homebrew/bin:/opt/homebrew/sbin"
+unset genesis_profile

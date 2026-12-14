@@ -16,13 +16,10 @@ for file in filter(None, files):
     if path.is_symlink():
         raise SystemExit(f"Review symlink in {file}")
     data = path.read_text()
-    if path.suffix == ".json":
+    if path.suffix == ".json" or file == "flake.lock":
         json.loads(data)
     for i, line in enumerate(data.splitlines(), 1):
         if sensitive.search(line):
             raise SystemExit(f"Review possible personal data in {file}, line {i}")
-for file in root.glob("Brewfile*"):
-    subprocess.run(["ruby", "-c", str(file)], check=True)
-subprocess.run(["python3", str(root / "scripts/restore.py"), "npm", "--dry-run"],
-               stdout=subprocess.DEVNULL, check=True)
-print("Checked tracked files, package lists and restore previews.")
+subprocess.run(["bash", "-n", "packages/doctor.sh"], cwd=root, check=True)
+print("Checked tracked files and lockfile.")
