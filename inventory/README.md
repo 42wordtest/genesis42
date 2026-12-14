@@ -1,47 +1,44 @@
-# Local software inventory
+# Mac software inventory
 
-Captured 14 December 2026 on an Apple Silicon Mac running macOS 26.5.2.
-The JSON files are reference snapshots. Only the npm tool selection and VS Code
-extension identifiers feed the optional restore helper.
+This inventory keeps the newest version observed on the Apple Silicon Mac on
+14 December 2026. The Brewfiles select packages for installation. Homebrew
+resolves available releases and may pull in additional versions of libraries.
 
-| File | Coverage |
+## Why did Homebrew report 140 packages?
+
+The [original receipts](https://github.com/42wordtest/genesis42/blob/263b90c32725ce508d19625b51a2cd71eb3e447e/inventory/formulae.json)
+contained 140 formula names. Homebrew marked 40 as explicitly requested. The
+other 100 included supporting libraries such as libpng, zstd and libuv.
+Seven casks were counted separately. Grouping versioned names by family leaves
+[131 formulae](formulae.json). Each entry preserves the request flag for the
+retained formula. The main [Brewfile](../Brewfile) selects everyday tools.
+
+## Selected runtimes
+
+| Tool | Newest local version |
 | --- | --- |
-| [applications.json](applications.json) | 20 top-level app bundles in Applications, including Safari and an old Spotify bundle |
-| [formulae.json](formulae.json) | 140 Homebrew formulae with receipt versions. Homebrew marked 40 explicitly requested |
-| [casks.json](casks.json) | Seven casks. Redis Stack includes its server and RedisInsight. Installer IDs are omitted |
-| [npm.json](npm.json) | Global packages under Homebrew, a standalone Node install and two NVM versions |
-| [python.json](python.json) | Distribution metadata under Homebrew site-packages, including duplicate metadata where present |
-| [ruby.json](ruby.json) | Non-default gemspec files for system Ruby and rbenv |
-| [jetbrains.json](jetbrains.json) | Plugin directories across IDE profiles. Older profiles may be inactive |
+| Node.js | 26.5.0 |
+| Go | 1.25.3 |
+| OpenJDK | 23.0.2 |
+| Python | 3.13.3 (Homebrew revision 1) |
+| PostgreSQL | 16.14 |
+| Ruby | 3.4.4 |
+| .NET SDK | 8.0.101 |
 
-## Runtimes and services
+Back up databases and plan any necessary data migration before switching
+database versions. Editing this inventory does not move data or uninstall software.
 
-- Homebrew Node 26.5.0 was first on PATH. Node 22 was also installed. Standalone Node 20.9.0 and NVM versions 20.5.1 and 20.9.0 coexist. NVM's default alias was node.
-- Homebrew Go 1.25.3 took priority over Go 1.24.9 and standalone Go 1.25.1. Two old shell entries pointed to a missing versioned directory. No Go tools were found in the standard user bin directory.
-- Java 21 was first on PATH. The machine also had Homebrew Java 17 and 23 and standalone JDK 22.0.1.
-- Python 3.13 was linked as python3. uv had managed CPython 3.12.13. No uv tool installs were found.
-- rbenv had Ruby 3.0.0 alongside system and Homebrew Ruby. CocoaPods appeared in multiple installations.
-- The .NET SDK directory contained 8.0.101. Install a matching SDK separately for projects that require it.
-- MongoDB Community and Redis had user launch agents. This does not establish whether they were running. Restore data separately before enabling services. PostgreSQL 14 was linked and 16 was also installed.
-- Taps recorded were mongodb/brew, redis-stack/redis-stack, homebrew/services and homebrew/cask-versions. The last two are omitted from the install lists.
-- Local command launchers included Boat, Codex and its code-mode host. Install these from their vendors. Sign in locally and use Boat's own shell integration for conversation tracking.
+## Other records
 
-## Desktop and terminal
+- [Applications](applications.json) and [Homebrew casks](casks.json) overlap where Homebrew installed an app.
+- [Global npm tools](npm.json) keep the highest recorded version of each package across installations. The restore helper installs only three selected tools.
+- [Python packages](python.json) and [Ruby gems](ruby.json) cover the selected Homebrew interpreters.
+- [JetBrains plugins](jetbrains.json) cover the newest recorded profile for each IDE.
 
-The account uses system Zsh with Oh My Zsh, the apple theme and the git plugin.
-The Homebrew Zsh binary is also installed. The login fragment preserves Homebrew
-and user tool paths. Bash can load rbenv and NVM. The interactive fragment keeps
-the Java 21 path, removes duplicate PATH entries and omits an ineffective
-`set linenumbers` shell command. The original noninteractive Zsh setup also
-added the Boat directory. Add it to your local .zshenv if scripts need it.
+Terminal used the Basic profile. Ghostty used defaults. The iTerm2 profile
+preserves appearance and keyboard preferences. MongoDB and Redis had launch
+agents. Restore data separately before enabling services. Install Boat and
+Codex from their vendors and sign in locally.
 
-Terminal used the Basic profile. Ghostty's native config contained comments only.
-The iTerm2 profile preserves font, colors, dimensions, scrolling and Option-key
-preferences under a fresh profile ID. VS Code left preferences and 19 extension
-records, but its command pointed at a missing download. Reinstall it if needed.
-Chrome web shortcuts included Docs, Gmail, Drive, Sheets, Slides and YouTube.
-Restore these from the browser. App Store receipts were present for Pages and Outlook.
-
-The scope is system and user tooling. Project environments, dependency caches,
-containers, database contents, browser profiles, sign-ins, command history,
-Git identity, host identifiers, private endpoints and raw preference files are excluded.
+Project environments, credentials, private endpoints, command history and
+database contents are excluded.

@@ -32,8 +32,7 @@
   "ca-certificates": {
     "requested": false,
     "versions": [
-      "2026-12-03",
-      "2026-05-14"
+      "2026-12-03"
     ]
   },
   "cairo": {
@@ -186,12 +185,6 @@
       "1.25.3"
     ]
   },
-  "go@1.24": {
-    "requested": true,
-    "versions": [
-      "1.24.9"
-    ]
-  },
   "golangci-lint": {
     "requested": true,
     "versions": [
@@ -220,12 +213,6 @@
     "requested": true,
     "versions": [
       "4.3.3"
-    ]
-  },
-  "icu4c@77": {
-    "requested": false,
-    "versions": [
-      "77.1"
     ]
   },
   "icu4c@78": {
@@ -363,8 +350,7 @@
   "libunistring": {
     "requested": false,
     "versions": [
-      "1.5",
-      "1.4.2"
+      "1.5"
     ]
   },
   "libusb": {
@@ -547,12 +533,6 @@
       "26.5.0"
     ]
   },
-  "node@22": {
-    "requested": true,
-    "versions": [
-      "22.22.3"
-    ]
-  },
   "npth": {
     "requested": false,
     "versions": [
@@ -563,24 +543,6 @@
     "requested": false,
     "versions": [
       "23.0.2"
-    ]
-  },
-  "openjdk@17": {
-    "requested": true,
-    "versions": [
-      "17.0.15"
-    ]
-  },
-  "openjdk@21": {
-    "requested": true,
-    "versions": [
-      "21.0.7"
-    ]
-  },
-  "openssl@3": {
-    "requested": false,
-    "versions": [
-      "3.6.3"
     ]
   },
   "openssl@4": {
@@ -637,12 +599,6 @@
       "1.19"
     ]
   },
-  "postgresql@14": {
-    "requested": true,
-    "versions": [
-      "14.13"
-    ]
-  },
   "postgresql@16": {
     "requested": true,
     "versions": [
@@ -653,18 +609,6 @@
     "requested": false,
     "versions": [
       "2.22_1"
-    ]
-  },
-  "python@3.11": {
-    "requested": true,
-    "versions": [
-      "3.11.11"
-    ]
-  },
-  "python@3.12": {
-    "requested": false,
-    "versions": [
-      "3.12.8"
     ]
   },
   "python@3.13": {
@@ -802,15 +746,13 @@
   "xxhash": {
     "requested": false,
     "versions": [
-      "0.8.4",
-      "0.8.3"
+      "0.8.4"
     ]
   },
   "xz": {
     "requested": false,
     "versions": [
-      "5.8.5",
-      "5.8.3"
+      "5.8.5"
     ]
   },
   "z3": {
