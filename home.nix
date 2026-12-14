@@ -8,6 +8,7 @@
     jdk27 maven nodejs_latest python3 uv poetry ruby_4_0
     eas-cli netlify-cli zsh zsh-autosuggestions zsh-syntax-highlighting
     oh-my-zsh
+    btop
   ];
 
   # Leave the user's existing startup files intact.
