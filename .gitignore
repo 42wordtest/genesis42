@@ -1,0 +1,15 @@
+.DS_Store
+/result*
+.env*
+*.local
+*.local.*
+/private/
+*.pem
+*.key
+*.p12
+*.pfx
+*.kubeconfig
+*.log
+.npmrc
+.netrc
+__pycache__/

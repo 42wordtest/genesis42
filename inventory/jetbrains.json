@@ -1,0 +1,65 @@
+{
+  "GoLand2025.1": [
+    "github-copilot-intellij"
+  ],
+  "IdeaIC2024.2": [
+    "DBNavigator",
+    "EnvFile",
+    "GerryThemes.jar",
+    "Gruvbox_Theme-0.6.3.jar",
+    "Material Theme UI",
+    "Mermaid",
+    "VSCode Theme",
+    "clouds-docker-impl",
+    "idea-php-dotenv-plugin",
+    "jsToolbox.jar",
+    "lombok",
+    "python-ce"
+  ],
+  "IntelliJIdea2024.2": [
+    "VSCode Theme",
+    "keymap-vscode"
+  ],
+  "IntelliJIdea2025.1": [
+    "atom-onedark-theme.jar",
+    "ej",
+    "github-copilot-intellij",
+    "idea-jmh-plugin",
+    "keymap-vscode",
+    "ml-llm",
+    "one-dark-theme",
+    "python",
+    "python-ce",
+    "vscode-theme"
+  ],
+  "IntelliJIdea2026.1": [
+    "ej",
+    "github-copilot-intellij",
+    "idea-jmh-plugin",
+    "keymap-vscode",
+    "ml-llm",
+    "one-dark-modern-theme-2.0.6.jar",
+    "one-dark-theme",
+    "python",
+    "python-ce",
+    "vcs-hg",
+    "vcs-perforce",
+    "vcs-svn",
+    "vscode-theme"
+  ],
+  "PyCharm2025.1": [
+    "atom-onedark-theme.jar",
+    "ej",
+    "github-copilot-intellij",
+    "ml-llm",
+    "one-dark-theme"
+  ],
+  "PyCharm2025.3": [
+    "atom-onedark-theme.jar",
+    "ej",
+    "github-copilot-intellij",
+    "intellij-wave",
+    "ml-llm",
+    "one-dark-theme"
+  ]
+}
